@@ -12,7 +12,8 @@ cypress/videos/
 .env
 .env.local
 
-# OS & Logs
+# IDE & OS & Logs
+.vscode/
 .DS_Store
 Thumbs.db
 *.log
