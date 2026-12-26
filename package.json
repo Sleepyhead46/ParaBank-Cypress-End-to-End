@@ -1,0 +1,38 @@
+{
+  "name": "parabank-cypress-automation",
+  "version": "1.0.0",
+  "description": "Complete Cypress End-to-End (E2E) automation testing framework for the ParaBank demo banking application.",
+  "main": "cypress.config.js",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cypress:open": "cypress open",
+    "test": "cypress run --browser chrome",
+    "test:basic": "cypress run --browser chrome --spec \"cypress/e2e/basic/**/*.cy.js\"",
+    "test:spec": "cypress run --browser chrome --spec",
+    "test:chrome": "cypress run --browser chrome",
+    "test:edge": "cypress run --browser edge",
+    "report:clean": "node -e \"const fs=require('fs'); fs.rmSync('reports',{recursive:true,force:true});\"",
+    "report:merge": "mochawesome-merge reports/json/*.json -o reports/merged.json",
+    "report:generate": "marge reports/merged.json -f report -o reports/html --inline",
+    "report": "npm run report:merge && npm run report:generate",
+    "test:report": "npm run report:clean && node -e \"const {execSync}=require('child_process'); try{execSync('npm run test:basic',{stdio:'inherit'})}catch(e){process.exitCode=1} finally{execSync('npm run report',{stdio:'inherit'})}\""
+  },
+  "keywords": [
+    "cypress",
+    "e2e",
+    "automation",
+    "parabank",
+    "qa",
+    "mocha",
+    "mochawesome"
+  ],
+  "author": "QA Automation Team",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "cypress": "^16.7.0",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.0.0",
+    "mochawesome-report-generator": "^6.3.2"
+  }
+}

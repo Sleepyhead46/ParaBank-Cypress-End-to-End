@@ -1,0 +1,53 @@
+{
+  "registration": {
+    "firstName": "Alice",
+    "lastName": "Tester",
+    "street": "100 Automation Way",
+    "city": "Austin",
+    "state": "TX",
+    "zipCode": "78701",
+    "phoneNumber": "555-010-9999",
+    "ssn": "000-11-2222",
+    "password": "DemoPass123!",
+    "mismatchPassword": "WrongConfirm456!"
+  },
+  "login": {
+    "invalidUsername": "nonexistent_qa_user_99999",
+    "invalidPassword": "InvalidPassword999!",
+    "emptyMessage": "Please enter a username and password.",
+    "invalidCredentialsMessage": "An internal error has occurred and has been logged."
+  },
+  "accounts": {
+    "checkingType": "0",
+    "savingsType": "1",
+    "checkingLabel": "CHECKING",
+    "savingsLabel": "SAVINGS"
+  },
+  "transfer": {
+    "validAmount": "25.00",
+    "zeroAmount": "0",
+    "negativeAmount": "-10",
+    "invalidAmount": "abc"
+  },
+  "billPay": {
+    "payeeName": "Acme Electric Co",
+    "street": "200 Power Grid Rd",
+    "city": "Dallas",
+    "state": "TX",
+    "zipCode": "75201",
+    "phoneNumber": "555-020-3333",
+    "payeeAccount": "987654",
+    "mismatchAccount": "111111",
+    "validAmount": "15.50",
+    "invalidAmount": "notanumber"
+  },
+  "profile": {
+    "updatedFirstName": "AliceUpdated",
+    "updatedLastName": "TesterUpdated",
+    "updatedStreet": "742 Evergreen Terrace",
+    "updatedCity": "Springfield",
+    "updatedState": "IL",
+    "updatedZipCode": "62704",
+    "updatedPhone": "555-999-8888"
+  }
+}

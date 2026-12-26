@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Cypress artifacts & reports
+reports/
+screenshots/
+videos/
+cypress/screenshots/
+cypress/videos/
+
+# Environment variables
+.env
+.env.local
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
