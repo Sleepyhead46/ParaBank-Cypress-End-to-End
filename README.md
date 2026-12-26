@@ -4,7 +4,7 @@
 
 This project provides a complete, industry-standard **End-to-End (E2E) test automation suite** built with **Cypress** and **JavaScript** for the **ParaBank** demo online banking application (`https://parabank.parasoft.com/`).
 
-The `cypress/e2e/basic/` suite is implemented **without** the Page Object Model (POM) using direct, readable Cypress commands, while `cypress/e2e/pom/` is prepared as a clean placeholder for a future POM-based architecture.
+The `cypress/e2e/basic/` suite uses direct, readable Cypress commands to test core ParaBank banking workflows end to end.
 
 ---
 
@@ -58,20 +58,17 @@ parabank-cypress-automation/
 │
 ├── cypress/
 │   ├── e2e/
-│   │   ├── basic/                      # Direct Cypress tests (NO POM)
-│   │   │   ├── 01-registration.cy.js
-│   │   │   ├── 02-login.cy.js
-│   │   │   ├── 03-account-overview.cy.js
-│   │   │   ├── 04-open-new-account.cy.js
-│   │   │   ├── 05-account-details.cy.js
-│   │   │   ├── 06-transfer-funds.cy.js
-│   │   │   ├── 07-bill-payment.cy.js
-│   │   │   ├── 08-find-transactions.cy.js
-│   │   │   ├── 09-update-profile.cy.js
-│   │   │   └── 10-logout.cy.js
-│   │   │
-│   │   └── pom/                        # Reserved for future POM suite
-│   │       └── README.md
+│   │   └── basic/                      # Direct Cypress E2E tests
+│   │       ├── 01-registration.cy.js
+│   │       ├── 02-login.cy.js
+│   │       ├── 03-account-overview.cy.js
+│   │       ├── 04-open-new-account.cy.js
+│   │       ├── 05-account-details.cy.js
+│   │       ├── 06-transfer-funds.cy.js
+│   │       ├── 07-bill-payment.cy.js
+│   │       ├── 08-find-transactions.cy.js
+│   │       ├── 09-update-profile.cy.js
+│   │       └── 10-logout.cy.js
 │   │
 │   ├── fixtures/
 │   │   └── testData.json               # Centralized synthetic test data
@@ -95,7 +92,7 @@ parabank-cypress-automation/
 Configuration lives in [`cypress.config.js`](cypress.config.js):
 
 - **`baseUrl`**: `https://parabank.parasoft.com/parabank` — allows clean relative `cy.visit('/register.htm')` calls.
-- **`specPattern`**: `cypress/e2e/basic/**/*.cy.js` — targets the Basic (non-POM) suite by default.
+- **`specPattern`**: `cypress/e2e/basic/**/*.cy.js` — targets the E2E test suite in `cypress/e2e/basic/`.
 - **`viewportWidth` / `viewportHeight`**: `1280 x 720` desktop viewport.
 - **Timeouts**: `defaultCommandTimeout: 10000`, `pageLoadTimeout: 30000`, `requestTimeout: 15000`, `responseTimeout: 30000`.
 - **Artifacts**: `screenshotOnRunFailure: true` (`screenshots/`).
@@ -175,15 +172,3 @@ Open `reports/html/report.html` in any browser to view:
 2. Create a new spec in `cypress/e2e/basic/` (e.g., `11-request-loan.cy.js`) or add an `it()` block to an existing spec.
 3. Use `cy.registerUniqueUser()` in `beforeEach()` if the test requires an authenticated session.
 4. Use `cy.intercept()` to synchronize with ParaBank's AJAX endpoints instead of fixed `cy.wait(ms)` calls.
-
----
-
-## 12. Difference Between Basic Cypress Testing and POM
-
-| Aspect | Basic (No POM) — `cypress/e2e/basic/` | Page Object Model (POM) — `cypress/e2e/pom/` |
-| --- | --- | --- |
-| **Structure** | Direct Cypress commands inside `it()` blocks | Selectors and actions encapsulated in Page classes |
-| **Learning Curve** | Beginner-friendly, immediately readable | Intermediate/Advanced, requires OOP/abstraction |
-| **Maintenance** | Selector changes require updating each spec | Selector changes are updated once in the Page class |
-| **Best For** | Small-to-medium suites, quick onboarding | Large enterprise suites with shared workflows |
-# ParaBank-Cypress-End-to-End
