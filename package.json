@@ -8,6 +8,7 @@
     "cypress:open": "cypress open",
     "test": "cypress run --browser chrome",
     "test:basic": "cypress run --browser chrome --spec \"cypress/e2e/basic/**/*.cy.js\"",
+    "test:pom": "cypress run --browser chrome --spec \"cypress/e2e/pom/**/*.cy.js\"",
     "test:spec": "cypress run --browser chrome --spec",
     "test:chrome": "cypress run --browser chrome",
     "test:edge": "cypress run --browser edge",
